@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天気予測アプリケーション</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>気象庁データによる天気予測</h1>
+            <p>統計的分析により、今後60日間の天気・気温・湿度を予測します</p>
+        </header>
+
+        <main>
+            <div class="controls">
+                <div class="form-group">
+                    <label for="prefecture">都道府県:</label>
+                    <select id="prefecture">
+                        <option value="">選択してください</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">市区町村:</label>
+                    <select id="city" disabled>
+                        <option value="">都道府県を選択してください</option>
+                    </select>
+                </div>
+
+                <button id="predictBtn" class="btn-primary" disabled>予測実行</button>
+            </div>
+
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>予測を実行中...</p>
+            </div>
+
+            <div id="error" class="error" style="display: none;"></div>
+
+            <div id="results" style="display: none;">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="temperature">気温</button>
+                    <button class="tab-btn" data-tab="humidity">湿度</button>
+                    <button class="tab-btn" data-tab="weather">天気</button>
+                </div>
+
+                <div class="tab-content">
+                    <div id="temperature-tab" class="tab-pane active">
+                        <canvas id="temperatureChart"></canvas>
+                    </div>
+                    <div id="humidity-tab" class="tab-pane">
+                        <canvas id="humidityChart"></canvas>
+                    </div>
+                    <div id="weather-tab" class="tab-pane">
+                        <div class="weather-table-container">
+                            <table id="weatherTable" class="weather-table">
+                                <thead>
+                                    <tr>
+                                        <th>日付</th>
+                                        <th>天気</th>
+                                        <th>確率</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="weatherTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>データ提供: 気象庁</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
